@@ -1,30 +1,36 @@
 # Prototype · Juno
 
-> Module 2 · Prototype. The working build that tests your idea, made with your build tool of choice.
-
 ## Prototype link
-
-(https://claude.ai/artifact/1hzb7J8j34ZM3pmWEGNM4M#page-dcb81aee8d83) 
-https://juno-tuesday-review-prototype--sowmyaganapathy.replit.app/ 
-
-<img width="957" height="955" alt="image" src="https://github.com/user-attachments/assets/c4716edb-17e6-47a3-a0cb-ba426f3081c2" />
-<img width="817" height="762" alt="image" src="https://github.com/user-attachments/assets/82f97af4-991f-46c7-98f8-0d7c44b219e1" />
-<img width="767" height="856" alt="image" src="https://github.com/user-attachments/assets/0b9aec90-b612-4faa-81db-3034dff464a2" />
-
-
+https://monday-signal-brief.lovable.app 
 
 ## What it demonstrates
+The Monday brief is a boring-killer workflow (augmentation + insight): by 11:30am on Monday, a PM can
+open one Teams-style page and walk into the 1pm Engineering meeting with a ranked top 5 for
+Engineering and a separate top 5 for Product, without re-reading Jira and Outlook by hand.
 
-In this skill you act as Juno, the weekly review assistant. Every Tuesday you prepare the analysis of the top 3 customer issues and post it to the Core Product team Slack channel as a prompt for the Senior PM. The Senior PM uses it to decide the focus areas for the upcoming sprint for the engineering teams.
-
-Context (as of November 2026) RocketShip has delivered key capabilities to 10+ enterprise clients. Existing clients have reported multiple P0 issues. Before this skill, the Senior PM had to read every open ticket, assign severity, tie each issue to the roadmap, and work out which team owns it. This skill does that work and hands the Senior PM a short, evidence-backed review. The Core Product Team has drafted a 2027 roadmap that needs to stay credible while P0 firefighting continues.
-
-Who uses it Primary user: the Senior PM, who reviews and decides. Secondary readers: the Core Product team in the channel. Downstream: Engineering, only after the Senior PM confirms. Newcomers: the post must also make sense to a reader who is new to healthcare, such as a new PM, an engineer from another industry, or a leader outside the domain. No one should need to look up a term to understand what is going wrong.
-
-Where it appears A message in the Core Product team Slack channel, every Tuesday, posted by 1:00 PM. Generate the analysis early enough to post by then (target 12:55 PM).
+Testable assumption: a PM will trust and act on the ranking if every row shows its tier (P0-P4),
+WSJF, and a Jira ID or email subject. A stranger should be able to say what to work on first
+and why within a minute or two. The brief also keeps the rule that Juno drafts and flags but never
+sends, edits the roadmap, or decides contract matters. It shows this with "DRAFT - not sent" labels,
+a flagged Jira-vs-roadmap conflict, a flagged possible duplicate, and a contract email handed to the PM.
 
 ## Debrief
+- **What worked:**
+  - Tab 1 (Engineering) and Tab 2 (Product) toggle cleanly, and the P0 PHI/PII item lands first in both, so the priority logic reads at a glance.
+  - Every row cites a source (JIRA-xxx or an email subject), and Comments start with New or Previous Report as the skill file requires.
+  - The guardrails are visible: a draft reply labeled "DRAFT - not sent, for PM review", a contract email handed off with no draft, a Customer 6 status conflict flagged rather than resolved, and an unsized ticket marked NEEDS CLARIFICATION.
+  - The scoring worksheet makes each ranking checkable.
 
-- **What worked:** _____
-- **What broke / felt like a toy:** _____
-- **What I'd change next pass:** _____
+- **What broke / felt like a toy:**
+  - The ranking order in Tab 2 breaks the tier rule. The unsized P2 item (JIRA-108) sits at rank 5, below a P4 email, but the skill file says unsized items go last within their own tier.
+  - JIRA-105 and JIRA-115 are combined in one row. The duplicate flag is correct, but the Engineering table shows only 4 distinct problems plus the combined row.
+  - Some detail looks invented rather than sourced: "TLS cert rotation", "mg/dL vs mmol/L", "60% done" and "no sandbox credentials". It is labeled sample data, but it risks reading as Juno guessing root causes.
+  - The scoring worksheet appears under each tab instead of as brief pre-work before the tables, and it is identical in both tabs.
+  - It is static, with no real Jira or Outlook connection, so it proves the output format and not the data pipeline.
+
+- **What I'd change next pass:**
+  - Enforce tier-then-WSJF ordering in both tabs, or state explicitly in Tab 2 when action-type items override it.
+  - Remove or label the invented specifics, or mark them "TBC" until they come from a real ticket.
+  - Move the scoring worksheet into a single collapsible "pre-work" block.
+  - Test with real Jira exports to see how many items end up NEEDS CLARIFICATION.
+
