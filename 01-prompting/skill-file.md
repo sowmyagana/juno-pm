@@ -14,6 +14,7 @@ On Mondays at 1pm, the PM has a recurring meeting with the Engineering team to p
 The PM needs a report delivered by 11:30am on Mondays in their personal MS Teams chat that serves 2 main purposes:
 
 a. Prepare the PM for the 1pm Engineering meeting by sharing the top 5 focus areas based on the latest roadmap and backlog prioritization - including addressing solution gaps based on customer tickets/issues on MVP features delivered, enhancements for existing customers and new customer integrations.
+
 b. Create a top 5 focus area list for the Product Team - including suggestions on updating the roadmap, PRD updates needed, backlog grooming needed, and responses to sales and customer emails.
 
 **Sources** to consider before building this report:
