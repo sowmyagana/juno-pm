@@ -1,8 +1,9 @@
 # Agent Control Panel · Juno
-
 ## What Juno Is Doing
 
 Juno is an AI Associate PM that, every Monday by 11:30am, delivers a report to the PM's Teams chat with the top 5 focus areas to prep them for the 1pm Engineering prioritization meeting.
+
+**Failure mode watched most closely:** silent failure. Stopped by Structured Tool Outputs, with NEEDS CLARIFICATION on any empty or missing data.
 
 ## Four Levers
 
@@ -10,9 +11,9 @@ Juno is an AI Associate PM that, every Monday by 11:30am, delivers a report to t
 
 - **max_steps:** 6 turns per run (one turn = act, observe, decide). Turn 7 never starts.
 - **Abort on failure:**
-  - The same source fails 3 consecutive calls (1 try + 2 retries): drop that source, mark dependent items NEEDS CLARIFICATION, and continue.
+  - The same source fails 3 attempts (1 try + 2 retries): drop that source, mark dependent items NEEDS CLARIFICATION, and continue.
   - Jira and the roadmap are both unreachable: stop, no ranked report, notify the PM.
-  - Delivery fails 3 consecutive calls: stop and notify the PM that the report is ready but undelivered.
+  - Delivery fails 3 attempts (1 try + 2 retries): stop and notify the PM that the report is ready but undelivered.
 - **Timeout:** 15 min target (10:30 to 10:45am), hard stop at 11:30am. If undelivered, notify the PM that the report is delayed.
 
 ### Structured Tool Outputs (Tools)
@@ -22,10 +23,10 @@ Every tool returns the same shape: `status` (ok / error / empty), `count`, `sour
 | Tool | Works | Fails |
 |---|---|---|
 | `read_jira` | status ok, count ≥ 1 | status error, or count 0 (RocketShip always has open backlog, so zero means failed) |
-| `read_outlook`, `read_teams` | status ok, count ≥ 0 | status error (see the empty-result note below) |
+| `read_outlook`, `read_teams` | status ok (count ≥ 1), or status empty (count 0, flagged per the note below) | status error |
 | `read_roadmap` | status ok, 1 version, `version_date` present | error, or more than 1 version returned |
 | `read_last_report` | status ok, `report_date` = last Monday | error or `report_date` older than 7 days |
-| `score_and_rank` | status ok, scored count = input count | any item missing tier or WSJF |
+| `score_and_rank` | status ok, scored count = input count | any item missing tier, or with null WSJF and no NEEDS CLARIFICATION flag. Missing story points return null, never 0 |
 | `draft_customer_reply`, `draft_prd_update` | status ok, `draft_id` present | no `draft_id` |
 | `post_report_to_pm_chat` | status ok, `message_id` present | no `message_id` |
 
@@ -105,7 +106,7 @@ Anything that doesn't clearly fit a tier is treated as "propose and wait."
 - Juno memory: last week's report and open flags, for this PM only.
 - PHI/PII is filtered at read time. Juno references those items by ticket ID and description only and never copies patient data into the report, drafts or memory.
 
-**Can write to:** only the PM's personal Teams chat (the weekly report), plus Juno's own memory (reports, flags, drafts).
+**Can write to:** only the PM's personal Teams chat (the weekly report), plus Juno's own memory (reports, flags, drafts). The PM's personal chat only, no shared channels.
 
 **Cannot reach:**
 
@@ -114,7 +115,6 @@ Anything that doesn't clearly fit a tier is treated as "propose and wait."
 - Other Jira projects.
 - Cached copies of any source (everything is re-read live each run).
 - Any other PM's or team's Juno memory.
-- PM's personal chat only, no shared channels
 
 ### Fallback Protocols
 
@@ -133,7 +133,7 @@ Anything that doesn't clearly fit a tier is treated as "propose and wait."
 | Run cost above $1.50 | Still deliver. Flag the PM or engineering owner. |
 | Same source Not Available 2 Mondays in a row | Notify the engineering owner of a persistent outage. |
 
-**Backup notification route:** if the Teams chat is the failure, send the notice by Teams IM or email to the PM from a system account.
+**Backup notification route:** if the Teams chat is the failure, send the notice as a Teams IM to the PM from a system account, via a narrowly scoped `notify_pm` tool that can message only the PM. No email.
 
 ### Checkpoints
 
