@@ -67,6 +67,8 @@ Mark it NEEDS CLARIFICATION and place it last in its tier. Ambiguity gets 0 retr
 
 ## Rules of Engagement
 
+## Rules of Engagement
+
 ### Agency Permission
 
 **Decides alone (no approval):**
