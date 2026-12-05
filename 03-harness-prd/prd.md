@@ -12,7 +12,7 @@ RocketShip PMs need this handled: Juno's Role: AI Associate PM embedded in Rocke
 |---|---|
 | 01 Context | Required sources 1. Jira (RocketShip project): issues and backlog, including status, priority, story points and comments. |
 | 02 Tools | Read: - `read_jira`: read issues, backlog, status, priority, story points and comments from the RocketShip project. Read only. |
-| 03 Loop | Here is the revised plain text. Turn ceiling:  - Maximum **6 turns per weekly run.  One turn is one cycle of act, observe, decide. |
+| 03 Loop | Turn ceiling:  - Maximum **6 turns per weekly run.  One turn is one cycle of act, observe, decide. |
 | 04 Memory | What persists, and at what scope:  - Scope: user. Memory belongs to the one PM Juno serves. |
 | 05 Permissions | read auto · draft auto · write confirm · send blocked |
 | 06 Verification | ## Verification Before delivering, check the report against all of the following: - Format: 2 titled tabs; all 7 headers; |
@@ -86,8 +86,6 @@ None
 ## 03 Loop · AI Costs & Latency
 
 **Turn ceiling and escalation**
-
-Here is the revised plain text.
 
 **Turn ceiling:**
 - Maximum **6 turns per weekly run.  One turn is one cycle of act, observe, decide.
